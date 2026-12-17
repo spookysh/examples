@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Briefing agent · Spooky</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/chat.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="32" aria-hidden="true">
+            <path
+              d="M4 31V16a14 14 0 1 1 28 0v15q0 3-3 1l-4-3-5 4q-2 1-4 0l-5-4-4 3q-3 2-3-1"
+              fill="currentColor"
+            />
+            <g fill="white">
+              <ellipse cx="15" cy="16" rx="2.3" ry="3.5" />
+              <ellipse cx="24" cy="16" rx="2.3" ry="3.5" />
+            </g></svg
+          >Spooky
+        </div>
+        <span class="divider"></span> <span>Briefing agent</span>
+        <span id="mode">Cloudflare Agents SDK</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <form id="login" hidden>
+        <h1>Connect to your agent</h1>
+        <p>Use the agent token you configured on the Worker.</p>
+        <input type="password" id="token" placeholder="Agent token" aria-label="Agent token" required />
+        <button>Connect</button>
+      </form>
+      <div id="workspace" hidden>
+        <section>
+          <div class="bar heading">
+            <h2>Conversation</h2>
+            <button class="link" id="reset">Clear history</button>
+          </div>
+          <div id="messages" aria-live="polite">
+            <div id="empty">
+              <svg
+                class="wave"
+                viewBox="0 0 120 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 22v4m8-9v14m8-19v24m8-17v10m8-21v32m8-27v22m8-31v40m8-25v10m8-19v28m8-20v12m8-25v38m8-31v24m8-17v10m8-13v16m8-10v4"
+                />
+              </svg>
+              <h1>Ask about a file</h1>
+              <p>
+                Read a scanned page, transcribe a recording, or check a video’s resolution. Then ask a
+                follow-up.
+              </p>
+              <button id="sample" hidden>Try a sample report <span aria-hidden="true">↗</span></button>
+            </div>
+            <div id="turns"></div>
+            <p id="thinking" hidden>Working on your question…</p>
+          </div>
+          <form id="composer">
+            <div id="selection" hidden>
+              <span id="filename"></span><button id="remove" type="button" class="link">Remove</button>
+            </div>
+            <textarea
+              rows="2"
+              id="question"
+              required
+              maxlength="1500"
+              placeholder="What would you like to know?"
+              aria-label="Question"
+            ></textarea>
+            <div class="bar">
+              <input type="file" id="file" accept=".mp4,.wav,.pdf,.rtf,.docx" hidden />
+              <button type="button" id="attach" class="link">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 11 11 20a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8" />
+                </svg>
+                Attach file
+              </button>
+              <button id="send">Send ↑</button>
+            </div>
+          </form>
+          <small>MP4, WAV, PDF, RTF or DOCX · Up to 64 MiB</small>
+        </section>
+        <aside>
+          <div id="preview" hidden>
+            <strong>Simulated results</strong>
+            <p>
+              The agent runs in local workerd with a scripted model and simulated Orbs. Use sample data only.
+            </p>
+          </div>
+          <article>
+            <h2>How it runs</h2>
+            <ol>
+              <li>
+                <b>Cloudflare Agent</b>
+                <p>The model chooses a tool. The Durable Object keeps the last six exchanges.</p>
+              </li>
+              <li>
+                <b>Spooky Context</b>
+                <p>The Worker sends the attachment to Spooky. Each tool has a $0.05 run budget.</p>
+              </li>
+              <li>
+                <b>Native Orbs</b>
+                <p id="route">File type and question determine which tools run.</p>
+                <div id="path"></div>
+              </li>
+            </ol>
+          </article>
+          <p id="privacy">
+            The model receives questions, prior answers and extracted text or metadata. Your answers may
+            contain sensitive details.
+          </p>
+        </aside>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </main>
+  </body>
+</html>
