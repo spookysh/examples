@@ -1,0 +1,42 @@
+{
+  "steps": [
+    {
+      "id": "photos",
+      "kind": "map",
+      "items": [
+        {
+          "$url": "https://storage.example.com/photos/sku-1042.jpg",
+          "filename": "sku-1042.jpg",
+          "mimeType": "image/jpeg"
+        },
+        {
+          "$url": "https://storage.example.com/photos/sku-1043.jpg",
+          "filename": "sku-1043.jpg",
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "subPlan": {
+        "steps": [
+          {
+            "id": "vips_info",
+            "tool": "vips",
+            "action": "info",
+            "params": {
+              "input": {
+                "$ref": "$item"
+              }
+            },
+            "compute": 1
+          }
+        ],
+        "return": "vips_info"
+      },
+      "concurrency": 32,
+      "onError": "collect"
+    }
+  ],
+  "return": [
+    "photos"
+  ],
+  "budgetUsd": 0.03
+}

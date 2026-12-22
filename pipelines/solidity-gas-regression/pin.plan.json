@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "id": "git_inspect",
+      "tool": "git",
+      "action": "inspect",
+      "params": {
+        "repoUrl": "https://git.example.com/acme/vault.git",
+        "ref": "cheaper-withdraw",
+        "expectedCommitSha": "9f2c41d7a0b35e6c8d14f7a2b6e09c3d5a71e8f4",
+        "extensionLimit": 0
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "git_inspect"
+  ],
+  "budgetUsd": 0.05
+}

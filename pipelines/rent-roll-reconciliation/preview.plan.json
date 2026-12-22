@@ -1,0 +1,45 @@
+{
+  "steps": [
+    {
+      "id": "roll",
+      "tool": "camelot",
+      "action": "extract",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/deals/rent-roll.pdf",
+          "filename": "rent-roll.pdf",
+          "mimeType": "application/pdf"
+        },
+        "pages": [
+          1
+        ],
+        "flavor": "lattice",
+        "previewLimit": 5
+      },
+      "compute": 8
+    },
+    {
+      "id": "ledger",
+      "tool": "duckdb",
+      "action": "inspect",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/deals/ledger.csv",
+          "filename": "ledger.csv",
+          "mimeType": "text/csv"
+        },
+        "csv": {
+          "header": true,
+          "allVarchar": true
+        },
+        "sampleLimit": 3
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "roll",
+    "ledger"
+  ],
+  "budgetUsd": 0.02
+}

@@ -1,0 +1,72 @@
+{
+  "steps": [
+    {
+      "id": "changes",
+      "tool": "ifcopenshell",
+      "action": "diff",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bim/tower-rev-b.ifc",
+          "filename": "tower-rev-b.ifc",
+          "mimeType": "application/x-step"
+        },
+        "other": {
+          "$url": "https://storage.example.com/bim/tower-rev-c.ifc",
+          "filename": "tower-rev-c.ifc",
+          "mimeType": "application/x-step"
+        },
+        "checks": [
+          "attributes",
+          "geometry",
+          "properties"
+        ],
+        "previewLimit": 20
+      },
+      "compute": 16
+    },
+    {
+      "id": "before",
+      "tool": "ifcopenshell",
+      "action": "validateIds",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bim/tower-rev-b.ifc",
+          "filename": "tower-rev-b.ifc",
+          "mimeType": "application/x-step"
+        },
+        "other": {
+          "$url": "https://storage.example.com/bim/handover.ids",
+          "filename": "handover.ids",
+          "mimeType": "application/xml"
+        },
+        "previewLimit": 20
+      },
+      "compute": 8
+    },
+    {
+      "id": "after",
+      "tool": "ifcopenshell",
+      "action": "validateIds",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bim/tower-rev-c.ifc",
+          "filename": "tower-rev-c.ifc",
+          "mimeType": "application/x-step"
+        },
+        "other": {
+          "$url": "https://storage.example.com/bim/handover.ids",
+          "filename": "handover.ids",
+          "mimeType": "application/xml"
+        },
+        "previewLimit": 20
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "changes",
+    "before",
+    "after"
+  ],
+  "budgetUsd": 0.1
+}

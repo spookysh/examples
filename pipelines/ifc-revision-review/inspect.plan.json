@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "id": "previous",
+      "tool": "ifcopenshell",
+      "action": "inspect",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bim/tower-rev-b.ifc",
+          "filename": "tower-rev-b.ifc",
+          "mimeType": "application/x-step"
+        }
+      },
+      "compute": 8
+    },
+    {
+      "id": "revised",
+      "tool": "ifcopenshell",
+      "action": "inspect",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bim/tower-rev-c.ifc",
+          "filename": "tower-rev-c.ifc",
+          "mimeType": "application/x-step"
+        }
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "previous",
+    "revised"
+  ],
+  "budgetUsd": 0.1
+}

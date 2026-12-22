@@ -5,5 +5,5 @@
     "lib": ["ES2023", "ESNext.Disposable", "DOM"],
     "noUncheckedIndexedAccess": true
   },
-  "include": ["shared", "api", "tools", "agents/*/*.ts", "tests"]
+  "include": ["shared", "api", "tools", "agents/*/*.ts", "pipelines", "tests"]
 }

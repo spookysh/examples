@@ -1,0 +1,309 @@
+{
+  "Version": {
+    "Version": {
+      "version_identifier": "26.2"
+    }
+  },
+  "Building": {
+    "Lab": {}
+  },
+  "Timestep": {
+    "Grid": {
+      "number_of_timesteps_per_hour": 4
+    }
+  },
+  "GlobalGeometryRules": {
+    "Geometry": {
+      "starting_vertex_position": "UpperLeftCorner",
+      "vertex_entry_direction": "Counterclockwise",
+      "coordinate_system": "World"
+    }
+  },
+  "Site:Location": {
+    "Lab site": {
+      "latitude": 40,
+      "longitude": -105,
+      "time_zone": -7,
+      "elevation": 1600
+    }
+  },
+  "SizingPeriod:DesignDay": {
+    "Cold day": {
+      "month": 1,
+      "day_of_month": 21,
+      "day_type": "WinterDesignDay",
+      "maximum_dry_bulb_temperature": -5,
+      "daily_dry_bulb_temperature_range": 5,
+      "humidity_condition_type": "WetBulb",
+      "wetbulb_or_dewpoint_at_maximum_dry_bulb": -7,
+      "wind_speed": 3,
+      "wind_direction": 0,
+      "sky_clearness": 0
+    }
+  },
+  "RunPeriod": {
+    "Winter": {
+      "begin_month": 1,
+      "begin_day_of_month": 1,
+      "end_month": 1,
+      "end_day_of_month": 2
+    }
+  },
+  "Zone": {
+    "Room": {}
+  },
+  "Material": {
+    "Insulation": {
+      "roughness": "MediumSmooth",
+      "thickness": 0.1,
+      "conductivity": 0.04,
+      "density": 50,
+      "specific_heat": 1000
+    }
+  },
+  "Construction": {
+    "Envelope": {
+      "outside_layer": "Insulation"
+    }
+  },
+  "BuildingSurface:Detailed": {
+    "South": {
+      "surface_type": "Wall",
+      "construction_name": "Envelope",
+      "zone_name": "Room",
+      "outside_boundary_condition": "Outdoors",
+      "vertices": [
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 3
+        }
+      ]
+    },
+    "East": {
+      "surface_type": "Wall",
+      "construction_name": "Envelope",
+      "zone_name": "Room",
+      "outside_boundary_condition": "Outdoors",
+      "vertices": [
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 3
+        }
+      ]
+    },
+    "North": {
+      "surface_type": "Wall",
+      "construction_name": "Envelope",
+      "zone_name": "Room",
+      "outside_boundary_condition": "Outdoors",
+      "vertices": [
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 3
+        }
+      ]
+    },
+    "West": {
+      "surface_type": "Wall",
+      "construction_name": "Envelope",
+      "zone_name": "Room",
+      "outside_boundary_condition": "Outdoors",
+      "vertices": [
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 3
+        }
+      ]
+    },
+    "Slab": {
+      "surface_type": "Floor",
+      "construction_name": "Envelope",
+      "zone_name": "Room",
+      "outside_boundary_condition": "Adiabatic",
+      "vertices": [
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 0
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 0
+        }
+      ],
+      "sun_exposure": "NoSun",
+      "wind_exposure": "NoWind"
+    },
+    "Top": {
+      "surface_type": "Roof",
+      "construction_name": "Envelope",
+      "zone_name": "Room",
+      "outside_boundary_condition": "Outdoors",
+      "vertices": [
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 0,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 0,
+          "vertex_z_coordinate": 3
+        },
+        {
+          "vertex_x_coordinate": 10,
+          "vertex_y_coordinate": 8,
+          "vertex_z_coordinate": 3
+        }
+      ]
+    }
+  },
+  "ScheduleTypeLimits": {
+    "Any": {}
+  },
+  "Schedule:Constant": {
+    "Always": {
+      "schedule_type_limits_name": "Any",
+      "hourly_value": 1
+    },
+    "Mode": {
+      "schedule_type_limits_name": "Any",
+      "hourly_value": 4
+    },
+    "Heat": {
+      "schedule_type_limits_name": "Any",
+      "hourly_value": 20
+    },
+    "Cool": {
+      "schedule_type_limits_name": "Any",
+      "hourly_value": 25
+    }
+  },
+  "ElectricEquipment": {
+    "Server": {
+      "zone_or_zonelist_or_space_or_spacelist_name": "Room",
+      "schedule_name": "Always",
+      "design_level": 500
+    }
+  },
+  "ZoneControl:Thermostat": {
+    "Control": {
+      "zone_or_zonelist_name": "Room",
+      "control_type_schedule_name": "Mode",
+      "control_1_object_type": "ThermostatSetpoint:DualSetpoint",
+      "control_1_name": "Comfort"
+    }
+  },
+  "ThermostatSetpoint:DualSetpoint": {
+    "Comfort": {
+      "heating_setpoint_temperature_schedule_name": "Heat",
+      "cooling_setpoint_temperature_schedule_name": "Cool"
+    }
+  },
+  "ZoneHVAC:IdealLoadsAirSystem": {
+    "Conditioner": {
+      "zone_supply_air_node_name": "Supply"
+    }
+  },
+  "ZoneHVAC:EquipmentList": {
+    "Equipment": {
+      "equipment": [
+        {
+          "zone_equipment_object_type": "ZoneHVAC:IdealLoadsAirSystem",
+          "zone_equipment_name": "Conditioner",
+          "zone_equipment_cooling_sequence": 1,
+          "zone_equipment_heating_or_no_load_sequence": 1
+        }
+      ]
+    }
+  },
+  "ZoneHVAC:EquipmentConnections": {
+    "Connection": {
+      "zone_name": "Room",
+      "zone_conditioning_equipment_list_name": "Equipment",
+      "zone_air_inlet_node_or_nodelist_name": "Supply",
+      "zone_air_node_name": "Air",
+      "zone_return_air_node_or_nodelist_name": "Return"
+    }
+  }
+}

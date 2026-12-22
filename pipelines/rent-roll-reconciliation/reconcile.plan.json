@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {
+      "id": "duckdb_query",
+      "tool": "duckdb",
+      "action": "query",
+      "params": {
+        "inputs": {
+          "roll": {
+            "$url": "https://storage.example.com/deals/rent-roll.csv",
+            "filename": "rent-roll.csv",
+            "mimeType": "text/csv"
+          },
+          "ledger": {
+            "$url": "https://storage.example.com/deals/ledger.csv",
+            "filename": "ledger.csv",
+            "mimeType": "text/csv"
+          }
+        },
+        "csv": {
+          "roll": {
+            "header": true,
+            "allVarchar": true
+          },
+          "ledger": {
+            "header": true,
+            "allVarchar": true
+          }
+        },
+        "sql": "WITH r AS (SELECT trim(\"Unit\") AS unit, CAST(replace(replace(\"Rent\", '$', ''), ',', '') AS DECIMAL(12,2)) AS rent FROM roll), l AS (SELECT trim(\"unit\") AS unit, CAST(replace(replace(\"expected\", '$', ''), ',', '') AS DECIMAL(12,2)) AS expected FROM ledger) SELECT unit, rent, expected, rent - expected AS delta FROM r FULL JOIN l USING (unit) WHERE rent IS DISTINCT FROM expected ORDER BY unit",
+        "previewLimit": 100
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "duckdb_query"
+  ],
+  "budgetUsd": 0.02
+}

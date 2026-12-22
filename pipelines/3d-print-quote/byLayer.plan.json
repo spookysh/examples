@@ -1,0 +1,235 @@
+{
+  "steps": [
+    {
+      "id": "layer_0_12",
+      "tool": "cura-engine",
+      "action": "estimateBatch",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/uploads/bracket.stl",
+          "filename": "bracket.stl",
+          "mimeType": "model/stl"
+        },
+        "profiles": [
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.12,
+            "infillPercent": 10
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.12,
+            "infillPercent": 20
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.12,
+            "infillPercent": 40
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.12,
+            "infillPercent": 60
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 10
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 20
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 40
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 60
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.12,
+            "infillPercent": 10
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.12,
+            "infillPercent": 20
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.12,
+            "infillPercent": 40
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.12,
+            "infillPercent": 60
+          }
+        ]
+      },
+      "compute": 32
+    },
+    {
+      "id": "layer_0_2",
+      "tool": "cura-engine",
+      "action": "estimateBatch",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/uploads/bracket.stl",
+          "filename": "bracket.stl",
+          "mimeType": "model/stl"
+        },
+        "profiles": [
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.2,
+            "infillPercent": 10
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.2,
+            "infillPercent": 20
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.2,
+            "infillPercent": 40
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.2,
+            "infillPercent": 60
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 10
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 20
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 40
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 60
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.2,
+            "infillPercent": 10
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.2,
+            "infillPercent": 20
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.2,
+            "infillPercent": 40
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.2,
+            "infillPercent": 60
+          }
+        ]
+      },
+      "compute": 32
+    },
+    {
+      "id": "layer_0_28",
+      "tool": "cura-engine",
+      "action": "estimateBatch",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/uploads/bracket.stl",
+          "filename": "bracket.stl",
+          "mimeType": "model/stl"
+        },
+        "profiles": [
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.28,
+            "infillPercent": 10
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.28,
+            "infillPercent": 20
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.28,
+            "infillPercent": 40
+          },
+          {
+            "material": "PLA",
+            "layerHeightMm": 0.28,
+            "infillPercent": 60
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 10
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 20
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 40
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 60
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.28,
+            "infillPercent": 10
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.28,
+            "infillPercent": 20
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.28,
+            "infillPercent": 40
+          },
+          {
+            "material": "ABS",
+            "layerHeightMm": 0.28,
+            "infillPercent": 60
+          }
+        ]
+      },
+      "compute": 32
+    }
+  ],
+  "return": [
+    "layer_0_12",
+    "layer_0_2",
+    "layer_0_28"
+  ],
+  "budgetUsd": 0.1
+}

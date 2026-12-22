@@ -1,0 +1,57 @@
+{
+  "changes": {
+    "added": 1,
+    "changed": 1,
+    "deleted": 0,
+    "results": [
+      {
+        "changes": [],
+        "globalId": "2mE2mkSXrEAPBEUJIdynU1",
+        "status": "added"
+      },
+      {
+        "changes": [
+          "attributes",
+          "geometry"
+        ],
+        "globalId": "2wukIcumf0lOVMg_XWoeQw",
+        "status": "changed"
+      }
+    ],
+    "schema": "IFC4"
+  },
+  "before": {
+    "checkedSpecifications": 1,
+    "failedSpecifications": 1,
+    "passed": false,
+    "results": [
+      {
+        "applicable": 1,
+        "globalId": "2wukIcumf0lOVMg_XWoeQw",
+        "passed": false,
+        "reason": "The attribute value \"None\" is empty",
+        "requirement": "The Tag shall be provided",
+        "specification": "Wall tags"
+      }
+    ],
+    "schema": "IFC4",
+    "skippedSpecifications": 0
+  },
+  "after": {
+    "checkedSpecifications": 1,
+    "failedSpecifications": 0,
+    "passed": true,
+    "results": [
+      {
+        "applicable": 1,
+        "globalId": null,
+        "passed": true,
+        "reason": null,
+        "requirement": null,
+        "specification": "Wall tags"
+      }
+    ],
+    "schema": "IFC4",
+    "skippedSpecifications": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "steps": [
+    {
+      "id": "typst_compile",
+      "tool": "typst",
+      "action": "compile",
+      "params": {
+        "template": "#let pattern = json(\"pattern.json\")\n#let layout = json(\"layout.json\")\n#let roll = layout.stripHeight\n#let unit = calc.min(267mm / layout.stripLength, 150mm / roll)\n#let turned(p, angle) = {\n  if angle == 90 { (-p.at(1), p.at(0)) }\n  else if angle == 180 { (-p.at(0), -p.at(1)) }\n  else if angle == 270 { (p.at(1), -p.at(0)) }\n  else { p }\n}\n#set page(width: 297mm, height: 210mm, margin: 15mm)\n#set text(size: 10pt)\n\n= Marker\n\nRoll width #roll, marker length #calc.round(layout.stripLength, digits: 2),\nefficiency #calc.round(layout.utilization * 100, digits: 1)%,\n#layout.placements.len() pieces. Scaled to fit the page.\n\n#box(width: layout.stripLength * unit, height: roll * unit, stroke: 0.5pt, {\n  for placed in layout.placements {\n    let outline = pattern.parts.at(placed.part).points.map(p => {\n      let q = turned(p, placed.rotationDegrees)\n      ((q.at(0) + placed.x) * unit, (roll - q.at(1) - placed.y) * unit)\n    })\n    place(polygon(fill: luma(225), stroke: 0.5pt, ..outline))\n  }\n})\n",
+        "dataInputs": {
+          "pattern.json": {
+            "$url": "https://storage.example.com/markers/marker-100.json",
+            "filename": "marker-100.json",
+            "mimeType": "application/json"
+          },
+          "layout.json": {
+            "$url": "https://storage.example.com/markers/layout.json",
+            "filename": "layout.json",
+            "mimeType": "application/json"
+          }
+        }
+      },
+      "compute": 8,
+      "saveTo": "https://storage.example.com/markers/marker.pdf?X-Amz-Signature=<SIGNATURE>"
+    }
+  ],
+  "return": [
+    "typst_compile"
+  ],
+  "budgetUsd": 0.1
+}

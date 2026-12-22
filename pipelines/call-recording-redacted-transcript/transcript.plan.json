@@ -1,0 +1,70 @@
+{
+  "steps": [
+    {
+      "id": "ffmpeg_extractAudio",
+      "tool": "ffmpeg",
+      "action": "extractAudio",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/calls/call-0142.mp3",
+          "filename": "call-0142.mp3",
+          "mimeType": "audio/mpeg"
+        }
+      },
+      "compute": 8
+    },
+    {
+      "id": "vad_trim",
+      "tool": "vad",
+      "action": "trim",
+      "params": {
+        "input": {
+          "$ref": "ffmpeg_extractAudio.artifact"
+        },
+        "minSilenceMs": 500,
+        "speechPadMs": 100
+      },
+      "compute": 2
+    },
+    {
+      "id": "whisper_transcribe",
+      "tool": "whisper",
+      "action": "transcribe",
+      "params": {
+        "input": {
+          "$ref": "vad_trim.artifact"
+        },
+        "outputFormat": "txt"
+      },
+      "compute": 32
+    },
+    {
+      "id": "pii_redact",
+      "tool": "pii",
+      "action": "redact",
+      "params": {
+        "input": {
+          "$ref": "whisper_transcribe.artifact"
+        },
+        "labels": [
+          "person",
+          "phone number",
+          "email",
+          "address",
+          "date of birth",
+          "credit card number",
+          "bank account number",
+          "social security number"
+        ],
+        "redactionStyle": "label",
+        "includeEntityText": false
+      },
+      "compute": 16,
+      "saveTo": "https://storage.example.com/transcripts/call-0142.txt?X-Amz-Signature=<SIGNATURE>"
+    }
+  ],
+  "return": [
+    "pii_redact"
+  ],
+  "budgetUsd": 0.1
+}

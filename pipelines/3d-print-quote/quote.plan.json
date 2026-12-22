@@ -1,0 +1,83 @@
+{
+  "steps": [
+    {
+      "id": "cura-engine_estimateBatch",
+      "tool": "cura-engine",
+      "action": "estimateBatch",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/uploads/bracket.stl",
+          "filename": "bracket.stl",
+          "mimeType": "model/stl"
+        },
+        "profiles": [
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 10
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 20
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 40
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.12,
+            "infillPercent": 60
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 10
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 20
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 40
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.2,
+            "infillPercent": 60
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 10
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 20
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 40
+          },
+          {
+            "material": "PETG",
+            "layerHeightMm": 0.28,
+            "infillPercent": 60
+          }
+        ]
+      },
+      "compute": 32
+    }
+  ],
+  "return": [
+    "cura-engine_estimateBatch"
+  ],
+  "budgetUsd": 0.1
+}

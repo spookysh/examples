@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "id": "vips_transform",
+      "tool": "vips",
+      "action": "transform",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/photos/sku-1042.jpg",
+          "filename": "sku-1042.jpg",
+          "mimeType": "image/jpeg"
+        },
+        "width": 1600,
+        "height": 1600,
+        "withoutEnlargement": true,
+        "autoRotate": true,
+        "format": "png"
+      },
+      "compute": 2
+    },
+    {
+      "id": "rembg_remove",
+      "tool": "rembg",
+      "action": "remove",
+      "params": {
+        "input": {
+          "$ref": "vips_transform.artifact"
+        },
+        "format": "webp"
+      },
+      "compute": 32,
+      "saveTo": "https://storage.example.com/cutouts/sku-1042.webp?X-Amz-Signature=<SIGNATURE>"
+    }
+  ],
+  "return": [
+    "rembg_remove"
+  ],
+  "budgetUsd": 0.03
+}

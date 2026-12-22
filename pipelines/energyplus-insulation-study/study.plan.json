@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "id": "variants",
+      "kind": "map",
+      "items": [
+        {
+          "$inlineText": "<EPJSON_MODEL_WITH_0.05_M_INSULATION>",
+          "filename": "insulation-0.05m.epJSON",
+          "mimeType": "application/json"
+        },
+        {
+          "$inlineText": "<EPJSON_MODEL_WITH_0.1_M_INSULATION>",
+          "filename": "insulation-0.1m.epJSON",
+          "mimeType": "application/json"
+        },
+        {
+          "$inlineText": "<EPJSON_MODEL_WITH_0.15_M_INSULATION>",
+          "filename": "insulation-0.15m.epJSON",
+          "mimeType": "application/json"
+        },
+        {
+          "$inlineText": "<EPJSON_MODEL_WITH_0.2_M_INSULATION>",
+          "filename": "insulation-0.2m.epJSON",
+          "mimeType": "application/json"
+        }
+      ],
+      "subPlan": {
+        "steps": [
+          {
+            "id": "energyplus_simulate",
+            "tool": "energyplus",
+            "action": "simulate",
+            "params": {
+              "input": {
+                "$ref": "$item"
+              },
+              "previewLimit": 0
+            },
+            "compute": 8
+          }
+        ],
+        "return": "energyplus_simulate"
+      },
+      "concurrency": 4,
+      "onError": "collect"
+    }
+  ],
+  "return": [
+    "variants"
+  ],
+  "budgetUsd": 0.05
+}

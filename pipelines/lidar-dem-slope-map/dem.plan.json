@@ -1,0 +1,48 @@
+{
+  "steps": [
+    {
+      "id": "pdal_filter",
+      "tool": "pdal",
+      "action": "filter",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/surveys/tile.laz",
+          "filename": "tile.laz",
+          "mimeType": "application/vnd.laszip"
+        },
+        "classification": 2
+      },
+      "compute": 32
+    },
+    {
+      "id": "pdal_rasterize",
+      "tool": "pdal",
+      "action": "rasterize",
+      "params": {
+        "input": {
+          "$ref": "pdal_filter.artifact"
+        },
+        "resolution": 1,
+        "statistic": "mean"
+      },
+      "compute": 16
+    },
+    {
+      "id": "gdal_toCog",
+      "tool": "gdal",
+      "action": "toCog",
+      "params": {
+        "input": {
+          "$ref": "pdal_rasterize.artifact"
+        },
+        "resampling": "average"
+      },
+      "compute": 8,
+      "saveTo": "https://storage.example.com/terrain/dem.tif?X-Amz-Signature=<SIGNATURE>"
+    }
+  ],
+  "return": [
+    "gdal_toCog"
+  ],
+  "budgetUsd": 0.1
+}

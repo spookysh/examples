@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "id": "kicad_checkBoard",
+      "tool": "kicad",
+      "action": "checkBoard",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/boards/controller-rev-d.kicad_pcb",
+          "filename": "controller-rev-d.kicad_pcb",
+          "mimeType": "application/x-kicad-pcb"
+        },
+        "severity": "all",
+        "allTrackErrors": true,
+        "previewLimit": 20
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "kicad_checkBoard"
+  ],
+  "budgetUsd": 0.1
+}

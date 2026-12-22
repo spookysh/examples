@@ -1,0 +1,10 @@
+[
+  {
+    "source": "https://storage.example.com/photos/sku-1042.jpg?X-Amz-Signature=<SIGNATURE>",
+    "upload": "https://storage.example.com/cutouts/sku-1042.webp?X-Amz-Signature=<SIGNATURE>"
+  },
+  {
+    "source": "https://storage.example.com/photos/sku-1043.jpg?X-Amz-Signature=<SIGNATURE>",
+    "upload": "https://storage.example.com/cutouts/sku-1043.webp?X-Amz-Signature=<SIGNATURE>"
+  }
+]

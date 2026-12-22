@@ -1,0 +1,27 @@
+{
+  "steps": [
+    {
+      "id": "camelot_toCsv",
+      "tool": "camelot",
+      "action": "toCsv",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/deals/rent-roll.pdf",
+          "filename": "rent-roll.pdf",
+          "mimeType": "application/pdf"
+        },
+        "pages": [
+          1
+        ],
+        "flavor": "lattice",
+        "table": 1
+      },
+      "compute": 8,
+      "saveTo": "https://storage.example.com/deals/rent-roll.csv?X-Amz-Signature=<SIGNATURE>"
+    }
+  ],
+  "return": [
+    "camelot_toCsv"
+  ],
+  "budgetUsd": 0.02
+}

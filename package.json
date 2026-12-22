@@ -8,12 +8,15 @@
     "demo:node": "tsx tools/demo.ts --node",
     "dev": "wrangler dev --local --config agents/cloudflare-agents/wrangler.toml",
     "agent": "tsx tools/sandbox.ts",
+    "pipelines:plans": "tsx tools/pipelines.ts plans",
+    "pipelines:costs": "tsx tools/pipelines.ts costs",
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "check:worker": "wrangler deploy --dry-run --config agents/cloudflare-agents/wrangler.toml --outdir dist/worker"
   },
   "dependencies": {
     "@ai-sdk/openai": "4.0.134",
+    "@spookysh/sdk": "https://spooky.sh/sdk/spookysh-sdk-0.1.0.tgz",
     "agents": "0.36.2",
     "ai": "7.1.5",
     "zod": "4.6.7"

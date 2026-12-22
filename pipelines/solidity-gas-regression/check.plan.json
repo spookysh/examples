@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "id": "gas",
+      "tool": "forge",
+      "action": "compareGas",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bundles/head.json",
+          "filename": "head.json",
+          "mimeType": "application/json"
+        },
+        "optimizerRuns": 200,
+        "baseline": [
+          {
+            "id": "test/Vault.t.sol:VaultTest:testDeposit()",
+            "gasUsed": 52000
+          },
+          {
+            "id": "test/Vault.t.sol:VaultTest:testWithdraw()",
+            "gasUsed": 41000
+          }
+        ],
+        "previewLimit": 100
+      },
+      "compute": 32,
+      "saveTo": "https://storage.example.com/reports/gas.json?X-Amz-Signature=<SIGNATURE>"
+    },
+    {
+      "id": "headSizes",
+      "tool": "solc",
+      "action": "compareBuilds",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bundles/head.json",
+          "filename": "head.json",
+          "mimeType": "application/json"
+        },
+        "optimizerRuns": [
+          200,
+          10000
+        ],
+        "previewLimit": 100
+      },
+      "compute": 16
+    }
+  ],
+  "return": [
+    "gas",
+    "headSizes"
+  ],
+  "budgetUsd": 0.05
+}

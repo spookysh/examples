@@ -1,0 +1,83 @@
+{
+  "steps": [
+    {
+      "id": "directional",
+      "kind": "map",
+      "items": [
+        {
+          "$inlineText": "{\"stripHeight\":100,\"parts\":[{\"quantity\":3,\"points\":[[0,0],[40,0],[40,30],[20,30],[20,50],[0,50]]},{\"quantity\":2,\"points\":[[0,0],[50,0],[20,30]]}]}",
+          "filename": "marker-100.json",
+          "mimeType": "application/json"
+        },
+        {
+          "$inlineText": "{\"stripHeight\":150,\"parts\":[{\"quantity\":3,\"points\":[[0,0],[40,0],[40,30],[20,30],[20,50],[0,50]]},{\"quantity\":2,\"points\":[[0,0],[50,0],[20,30]]}]}",
+          "filename": "marker-150.json",
+          "mimeType": "application/json"
+        }
+      ],
+      "subPlan": {
+        "steps": [
+          {
+            "id": "sparrow_nest",
+            "tool": "sparrow",
+            "action": "nest",
+            "params": {
+              "input": {
+                "$ref": "$item"
+              },
+              "rotate": false,
+              "seed": 1,
+              "solveSeconds": 3,
+              "workers": 2
+            },
+            "compute": 16
+          }
+        ],
+        "return": "sparrow_nest"
+      },
+      "onError": "collect"
+    },
+    {
+      "id": "quarterTurns",
+      "kind": "map",
+      "items": [
+        {
+          "$inlineText": "{\"stripHeight\":100,\"parts\":[{\"quantity\":3,\"points\":[[0,0],[40,0],[40,30],[20,30],[20,50],[0,50]]},{\"quantity\":2,\"points\":[[0,0],[50,0],[20,30]]}]}",
+          "filename": "marker-100.json",
+          "mimeType": "application/json"
+        },
+        {
+          "$inlineText": "{\"stripHeight\":150,\"parts\":[{\"quantity\":3,\"points\":[[0,0],[40,0],[40,30],[20,30],[20,50],[0,50]]},{\"quantity\":2,\"points\":[[0,0],[50,0],[20,30]]}]}",
+          "filename": "marker-150.json",
+          "mimeType": "application/json"
+        }
+      ],
+      "subPlan": {
+        "steps": [
+          {
+            "id": "sparrow_nest_1",
+            "tool": "sparrow",
+            "action": "nest",
+            "params": {
+              "input": {
+                "$ref": "$item"
+              },
+              "rotate": true,
+              "seed": 1,
+              "solveSeconds": 3,
+              "workers": 2
+            },
+            "compute": 16
+          }
+        ],
+        "return": "sparrow_nest_1"
+      },
+      "onError": "collect"
+    }
+  ],
+  "return": [
+    "directional",
+    "quarterTurns"
+  ],
+  "budgetUsd": 0.1
+}

@@ -1,0 +1,90 @@
+{
+  "steps": [
+    {
+      "id": "pdf_renderPage",
+      "tool": "pdf",
+      "action": "renderPage",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/invoices/invoice.pdf",
+          "filename": "invoice.pdf",
+          "mimeType": "application/pdf"
+        },
+        "page": 1,
+        "dpi": 150,
+        "format": "png"
+      },
+      "compute": 16
+    },
+    {
+      "id": "rapidocr_extract",
+      "tool": "rapidocr",
+      "action": "extract",
+      "params": {
+        "input": {
+          "$ref": "pdf_renderPage.artifact"
+        },
+        "outputFormat": "txt"
+      },
+      "compute": 16
+    },
+    {
+      "id": "pii_redact",
+      "tool": "pii",
+      "action": "redact",
+      "params": {
+        "input": {
+          "$ref": "rapidocr_extract.artifact"
+        },
+        "labels": [
+          "person",
+          "email",
+          "bank account number"
+        ],
+        "redactionStyle": "label",
+        "includeEntityText": false
+      },
+      "compute": 16
+    },
+    {
+      "id": "slm_generate",
+      "tool": "slm",
+      "action": "generate",
+      "params": {
+        "input": {
+          "$ref": "pii_redact.artifact"
+        },
+        "prompt": "Extract the invoice ID, issue date, due date and total in USD. Keep the dates as printed.",
+        "jsonSchema": {
+          "type": "object",
+          "properties": {
+            "invoice_number": {
+              "type": "string"
+            },
+            "invoice_date": {
+              "type": "string"
+            },
+            "due_date": {
+              "type": "string"
+            },
+            "total_usd": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "invoice_number",
+            "invoice_date",
+            "due_date",
+            "total_usd"
+          ]
+        },
+        "temperature": 0
+      },
+      "compute": 32
+    }
+  ],
+  "return": [
+    "slm_generate"
+  ],
+  "budgetUsd": 0.1
+}

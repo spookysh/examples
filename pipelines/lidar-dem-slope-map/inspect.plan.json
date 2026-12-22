@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "id": "pdal_inspect",
+      "tool": "pdal",
+      "action": "inspect",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/surveys/tile.laz",
+          "filename": "tile.laz",
+          "mimeType": "application/vnd.laszip"
+        }
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "pdal_inspect"
+  ],
+  "budgetUsd": 0.1
+}

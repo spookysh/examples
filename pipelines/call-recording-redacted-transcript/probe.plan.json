@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "id": "ffmpeg_probe",
+      "tool": "ffmpeg",
+      "action": "probe",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/calls/call-0142.mp3",
+          "filename": "call-0142.mp3",
+          "mimeType": "audio/mpeg"
+        }
+      },
+      "compute": 1
+    }
+  ],
+  "return": [
+    "ffmpeg_probe"
+  ],
+  "budgetUsd": 0.1
+}

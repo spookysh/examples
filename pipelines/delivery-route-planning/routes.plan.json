@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "id": "or-tools_route",
+      "tool": "or-tools",
+      "action": "route",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/dispatch/shift.json",
+          "filename": "shift.json",
+          "mimeType": "application/json"
+        },
+        "capacities": [
+          3,
+          3
+        ],
+        "solveSeconds": 2
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "or-tools_route"
+  ],
+  "budgetUsd": 0.05
+}

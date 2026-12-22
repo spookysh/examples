@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "id": "baseline",
+      "tool": "forge",
+      "action": "test",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bundles/base.json",
+          "filename": "base.json",
+          "mimeType": "application/json"
+        },
+        "optimizerRuns": 200,
+        "previewLimit": 100
+      },
+      "compute": 32
+    },
+    {
+      "id": "baseSize",
+      "tool": "solc",
+      "action": "compile",
+      "params": {
+        "input": {
+          "$url": "https://storage.example.com/bundles/base.json",
+          "filename": "base.json",
+          "mimeType": "application/json"
+        },
+        "optimizerRuns": 200,
+        "previewLimit": 100
+      },
+      "compute": 8
+    }
+  ],
+  "return": [
+    "baseline",
+    "baseSize"
+  ],
+  "budgetUsd": 0.05
+}

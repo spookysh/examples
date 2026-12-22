@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "id": "typst_compile",
+      "tool": "typst",
+      "action": "compile",
+      "params": {
+        "template": "#set page(paper: \"a4\", margin: 18mm)\n#set text(size: 11pt)\n#let plan = json(\"plan.json\")\n#let shift = json(\"shift.json\")\n#let stops = json(\"stops.json\")\n#let start = sys.inputs.shiftStart.split(\":\").map(int)\n#let pad(n) = if n < 10 { \"0\" + str(n) } else { str(n) }\n#let clock(seconds) = {\n  let minutes = start.at(0) * 60 + start.at(1) + calc.quo(seconds, 60)\n  pad(calc.quo(minutes, 60)) + \":\" + pad(calc.rem(minutes, 60))\n}\n#for (index, route) in plan.routes.enumerate() {\n  if index > 0 { pagebreak() }\n  heading[Van #(route.vehicle + 1), #sys.inputs.date]\n  [Load #route.load units, #(route.stops.len() - 2) stops.]\n  table(\n    columns: (auto, 1fr, 2fr, auto, auto),\n    table.header[*Start*][*Stop*][*Address*][*Units*][*Done*],\n    ..route.stops.map(stop => (\n      clock(stop.arrivalSeconds),\n      stops.at(stop.node).name,\n      stops.at(stop.node).address,\n      str(shift.demand.at(stop.node)),\n      [],\n    )).flatten(),\n  )\n}\n",
+        "dataInputs": {
+          "plan.json": {
+            "$inlineText": "{\"status\":\"feasible\",\"totalTravelSeconds\":1870,\"routes\":[{\"vehicle\":0,\"load\":3,\"stops\":[{\"node\":0,\"arrivalSeconds\":0},{\"node\":1,\"arrivalSeconds\":300},{\"node\":2,\"arrivalSeconds\":900},{\"node\":0,\"arrivalSeconds\":1410}]},{\"vehicle\":1,\"load\":2,\"stops\":[{\"node\":0,\"arrivalSeconds\":0},{\"node\":3,\"arrivalSeconds\":500},{\"node\":0,\"arrivalSeconds\":1060}]}]}",
+            "filename": "plan.json",
+            "mimeType": "application/json"
+          },
+          "shift.json": {
+            "$url": "https://storage.example.com/dispatch/shift.json",
+            "filename": "shift.json",
+            "mimeType": "application/json"
+          },
+          "stops.json": {
+            "$url": "https://storage.example.com/dispatch/stops.json",
+            "filename": "stops.json",
+            "mimeType": "application/json"
+          }
+        },
+        "sysInputs": {
+          "date": "2026-12-23",
+          "shiftStart": "08:00"
+        }
+      },
+      "compute": 2,
+      "saveTo": "https://storage.example.com/dispatch/driver-sheet.pdf?X-Amz-Signature=<SIGNATURE>"
+    }
+  ],
+  "return": [
+    "typst_compile"
+  ],
+  "budgetUsd": 0.05
+}

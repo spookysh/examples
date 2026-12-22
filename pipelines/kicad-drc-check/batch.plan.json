@@ -1,0 +1,55 @@
+{
+  "steps": [
+    {
+      "id": "boards",
+      "kind": "map",
+      "items": [
+        {
+          "$url": "https://storage.example.com/boards/controller-rev-a.kicad_pcb",
+          "filename": "controller-rev-a.kicad_pcb",
+          "mimeType": "application/x-kicad-pcb"
+        },
+        {
+          "$url": "https://storage.example.com/boards/controller-rev-b.kicad_pcb",
+          "filename": "controller-rev-b.kicad_pcb",
+          "mimeType": "application/x-kicad-pcb"
+        },
+        {
+          "$url": "https://storage.example.com/boards/controller-rev-c.kicad_pcb",
+          "filename": "controller-rev-c.kicad_pcb",
+          "mimeType": "application/x-kicad-pcb"
+        },
+        {
+          "$url": "https://storage.example.com/boards/controller-rev-d.kicad_pcb",
+          "filename": "controller-rev-d.kicad_pcb",
+          "mimeType": "application/x-kicad-pcb"
+        }
+      ],
+      "subPlan": {
+        "steps": [
+          {
+            "id": "kicad_checkBoard",
+            "tool": "kicad",
+            "action": "checkBoard",
+            "params": {
+              "input": {
+                "$ref": "$item"
+              },
+              "severity": "error",
+              "allTrackErrors": true,
+              "previewLimit": 5
+            },
+            "compute": 8
+          }
+        ],
+        "return": "kicad_checkBoard"
+      },
+      "concurrency": 8,
+      "onError": "collect"
+    }
+  ],
+  "return": [
+    "boards"
+  ],
+  "budgetUsd": 0.1
+}
